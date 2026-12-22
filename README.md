@@ -71,7 +71,7 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md). For a bug, include your exact ESP
 
 ## Licensing status
 
-**A project-wide open-source license has not yet been selected or applied.** Before making this repository public, review authorship/provenance of the firmware, icons, protocol data, and third-party assets; choose an appropriate license, add `LICENSE`, and acknowledge the original sources. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Public visibility alone does not grant open-source reuse rights.
+Bloom OS original code is offered under the [GNU General Public License v3.0](LICENSE), to the extent the project has rights to license it. Third-party dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dependency compatibility has not been independently audited.
 
 ## Release status
 
