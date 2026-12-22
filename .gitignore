@@ -1,0 +1,16 @@
+build/
+.pio/
+*.bin
+*.elf
+*.map
+*.o
+*.d
+*.hex
+*.log
+.env
+.env.*
+secrets.h
+credentials.h
+*.bak
+.DS_Store
+Thumbs.db
