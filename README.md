@@ -2,15 +2,23 @@
 
 An experimental pocket desktop and wireless diagnostics console for the **ESP32-S3** with a 1.8-inch ST7735 TFT, a five-pin joystick, CC1101 and nRF24L01+ radios, and an IR LED.
 
-> **Status: hardware verification required.** The current firmware is a development preview. Menus and some logic have been computer-tested, but this repository does not claim a successful compile on every ESP32 core or confirmed IR compatibility with specific televisions and air conditioners.
+> **Status: development preview, tested on the creator's build as reported by the creator.** The current firmware is a development preview. Menus and some logic have been computer-tested, but this repository does not claim a successful compile on every ESP32 core or confirmed IR compatibility with specific televisions and air conditioners.
 
 Created by **amo**.
+
+## Interface previews
+
+Firmware-based simulated renders, not physical screenshots. Font rendering is approximate; time and signal values are illustrative.
+
+![Landscape preview](assets/Analysis%20output%201.png)
+
+![Portrait preview](assets/Analysis%20output%202.png)
 
 ## Highlights
 
 - Desktop, four-column Grid, and Classic interfaces; customizable themes, animated wallpaper, clock and pets.
 - Wi-Fi network browser, RSSI graph with signal labels, connection diagnostics and transfer tests.
-- Local Network Guardian tools for devices discoverable on the network; new-device observations **do not prove intrusion**.
+- Local Network Guardian tools for clients connected to the device hotspot and manual review of router client lists; new-device observations **do not prove intrusion**.
 - IR remote application: TV profiles, AC protocol candidates, custom NEC keys, and transmission history. Compatibility depends on model.
 - Games, including an original first-person dungeon shooter, plus pet activities.
 - CC1101 and nRF24L01+ features for compatible peers and permitted frequencies.
