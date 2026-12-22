@@ -1,25 +1,70 @@
 # 🌸 Bloom OS — Nova Preview
 
-A little passion project by **amo**: a customizable pocket desktop and wireless diagnostics console for ESP32-S3.
+An experimental pocket desktop and wireless diagnostics console for the **ESP32-S3** with a 1.8-inch ST7735 TFT, a five-pin joystick, CC1101 and nRF24L01+ radios, and an IR LED.
 
-## Features
-- Desktop, Grid and Classic interfaces, themes, animated wallpaper and clock.
-- Wi-Fi diagnostics, RSSI graphs and transfer tests.
-- Network Guardian for authorized network monitoring; observations do not prove intrusion.
-- TV and AC IR profiles, custom NEC commands.
-- Games, virtual pets, CC1101 and nRF24L01+ tools for compatible peers.
+> **Status: hardware verification required.** The current firmware is a development preview. Menus and some logic have been computer-tested, but this repository does not claim a successful compile on every ESP32 core or confirmed IR compatibility with specific televisions and air conditioners.
+
+Created by **amo**.
+
+## Highlights
+
+- Desktop, four-column Grid, and Classic interfaces; customizable themes, animated wallpaper, clock and pets.
+- Wi-Fi network browser, RSSI graph with signal labels, connection diagnostics and transfer tests.
+- Local Network Guardian tools for devices discoverable on the network; new-device observations **do not prove intrusion**.
+- IR remote application: TV profiles, AC protocol candidates, custom NEC keys, and transmission history. Compatibility depends on model.
+- Games, including an original first-person dungeon shooter, plus pet activities.
+- CC1101 and nRF24L01+ features for compatible peers and permitted frequencies.
 
 ## Hardware
-ESP32-S3, ST7735 128×160 TFT, five-pin joystick, optional CC1101, nRF24L01+ and IR LED. See [installation and wiring](docs/INSTALL.md).
 
-## Status
-Experimental development preview. A reproducible firmware compile and physical hardware tests are still required. IR compatibility varies by model. Use only on devices and networks you own or have permission to test.
+| Part | Connections / notes |
+|---|---|
+| ESP32-S3 | Use the exact board and flash profile that works with your physical board. |
+| ST7735 display | CS GPIO8, DC GPIO9, RST GPIO10; SPI MOSI GPIO11, SCK GPIO12. |
+| Joystick | VRX GPIO6, VRY GPIO7, SW GPIO4; **3.3V supply**, GND. |
+| CC1101 | SCK GPIO12, SI GPIO11, SO GPIO13, CSn GPIO14, GDO0 GPIO18, GDO2 GPIO5. **3.3V only**. |
+| nRF24L01+ | SCK GPIO12, MOSI GPIO11, MISO GPIO13, CSN GPIO15, CE GPIO16; IRQ unused. **3.3V only**. |
+| IR LED | GPIO17 drive; read the IR wiring diagram before connecting; proper NPN driver recommended. |
 
-## Installation
-Open BloomNovaS3/BloomNovaS3.ino in Arduino IDE after the source has been uploaded. Install the dependencies in the installation guide. Choose the correct board and actual flash size, then verify before uploading.
+**Read [the full pinout and wiring diagrams](docs/BloomNovaS3-Wiring.pdf) before powering up.** GPIO names are *not* the physical header positions. Verify your exact boards and unlabeled module orientation. Use a common ground and a sufficiently regulated power supply for the PA/LNA nRF module. Attach antennas as appropriate before powering the radios. Power OFF while wiring.
 
-## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Software requirements
 
-## Licensing
-A project-wide license has not yet been selected. Review [third-party notices](THIRD_PARTY_NOTICES.md) before public release.
+Arduino IDE with a compatible **ESP32-S3 Arduino core** (ESP32 core and IDF versions can affect compilation). From the tested development environment notes:
+
+- Adafruit GFX Library (2.0.1 noted)
+- Adafruit ST7735 and ST7789 Library (1.12.0 noted)
+- Adafruit BusIO (dependency)
+- RadioLib (8.0.0 noted)
+- RF24 by TMRh20 (1.6.2 noted)
+- IRremote by Armin Joachimsmeyer (4.7.1 noted)
+- Core-provided WiFi, Preferences, WebServer, ESP-IDF helpers, SPI
+
+The versions above reflect the project environment, **not a fully verified reproducible dependency lockfile**. See [docs/INSTALL.md](docs/INSTALL.md).
+
+## Getting started
+
+1. Download the repository as ZIP and extract it.
+2. Open `BloomNovaS3/BloomNovaS3.ino` in Arduino IDE.
+3. Install the libraries above. Select the ESP32-S3 board configuration matching the *actual flash capacity* of your board, not just its advertised model. Incorrect flash/partition settings can cause boot failures.
+4. Click Verify. Address any errors before uploading.
+5. Check wiring with power disconnected; connect the device and Upload.
+6. Test the joystick, display and each radio separately. IR protocols may vary between models.
+
+**Security:** Wi-Fi credentials may be stored locally by the firmware; the sketch warns that its opt-in NVS network profile is not encrypted by the sketch. Never commit passwords, keys, personal IP/MAC logs, or credentials into a public repository. Use the project only with devices and networks you own or are authorized to test.
+
+## Navigation
+
+The Desktop is the intended default, with Grid and Classic accessible through the layout picker. Hold the joystick button on the home screen to open the layout picker; settings persist when storage is available.
+
+## Contribute and report issues
+
+Please see [CONTRIBUTING.md](CONTRIBUTING.md). For a bug, include your exact ESP32-S3 board, **actual flash size**, display version, Arduino core and library versions, serial output, and steps to reproduce. Remove personal network details.
+
+## Licensing status
+
+**A project-wide open-source license has not yet been selected or applied.** Before making this repository public, review authorship/provenance of the firmware, icons, protocol data, and third-party assets; choose an appropriate license, add `LICENSE`, and acknowledge the original sources. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Public visibility alone does not grant open-source reuse rights.
+
+## Release status
+
+Preview source package; no hardware-tested stable release or published firmware binary is claimed.
